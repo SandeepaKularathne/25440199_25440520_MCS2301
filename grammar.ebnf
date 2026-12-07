@@ -1,0 +1,43 @@
+(* MiniLang EBNF Grammar — Group 25440199_25440520_MCS2301 (d1=9, d2=0) *)
+(* BMS Kularathne (25440199, d1=9): Core grammar, left-associative '^', comparisons '<=' and '!=' *)
+(* Sanjana Solanga arachchi (25440520, d2=0) will add NegExpr ('-' unary minus) between MulExpr and PowExpr *)
+
+Program  ::= Expr ;
+
+Expr     ::= 'let' 'fun' IDENT '(' IDENT ')' '=' Expr 'in' Expr
+           | 'let' IDENT '=' Expr 'in' Expr
+           | 'if' Expr 'then' Expr 'else' Expr
+           | OrExpr ;
+
+OrExpr   ::= OrExpr 'or' AndExpr
+           | AndExpr ;
+
+AndExpr  ::= AndExpr 'and' NotExpr
+           | NotExpr ;
+
+NotExpr  ::= 'not' NotExpr
+           | CmpExpr ;
+
+CmpExpr  ::= AddExpr ( '<' | '==' | '<=' | '!=' ) AddExpr
+           | AddExpr ;
+
+AddExpr  ::= AddExpr ( '+' | '-' ) MulExpr
+           | MulExpr ;
+
+MulExpr  ::= MulExpr ( '*' | '/' ) PowExpr
+           | PowExpr ;
+
+PowExpr  ::= PowExpr '^' Primary
+           | Primary ;
+
+Primary  ::= INT
+           | 'true'
+           | 'false'
+           | IDENT '(' Expr ')'
+           | IDENT
+           | '(' Expr ')' ;
+
+INT      ::= DIGIT { DIGIT } ;
+IDENT    ::= LETTER { LETTER | DIGIT | '_' } ;
+LETTER   ::= 'a' .. 'z' | 'A' .. 'Z' ;
+DIGIT    ::= '0' .. '9' ;
