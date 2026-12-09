@@ -1,0 +1,200 @@
+=== tests/06_pow_left_assoc.ml
+# Task 1 test sentence: left-associative ^ (d1 = 9)
+# expect ast: (- (- (^ (^ 2 3) 2) 4) (* 1 9))
+# expect check: OK
+# expect static: 51
+# expect dynamic: 51
+2 ^ 3 ^ 2 - 4 - 1 * 9
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py ast tests/06_pow_left_assoc.ml
+(- (- (^ (^ 2 3) 2) 4) (* 1 9))
+[PASS] expected: (- (- (^ (^ 2 3) 2) 4) (* 1 9))
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py check tests/06_pow_left_assoc.ml
+OK
+[PASS] expected: OK
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py run tests/06_pow_left_assoc.ml --scope=static
+51
+[PASS] expected: 51
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py run tests/06_pow_left_assoc.ml --scope=dynamic
+51
+[PASS] expected: 51
+
+=== tests/07_cmp_le_neq.ml
+# Task 1 Construct A test sentence: <= and != (d1 = 9)
+# expect ast: (and (<= (+ 1 2) 3) (!= 4 5))
+# expect check: OK
+# expect static: true
+# expect dynamic: true
+1 + 2 <= 3 and 4 != 5
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py ast tests/07_cmp_le_neq.ml
+(and (<= (+ 1 2) 3) (!= 4 5))
+[PASS] expected: (and (<= (+ 1 2) 3) (!= 4 5))
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py check tests/07_cmp_le_neq.ml
+OK
+[PASS] expected: OK
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py run tests/07_cmp_le_neq.ml --scope=static
+true
+[PASS] expected: true
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py run tests/07_cmp_le_neq.ml --scope=dynamic
+true
+[PASS] expected: true
+
+=== tests/08_scoping_threshold.ml
+# Original scoping test 1: static vs dynamic scoping with <= and bool !=
+# expect ast: (let base 100 (fun total x (+ x base) (let base 20 (if (!= (<= (call total 15) 50) true) (call total 15) 50))))
+# expect check: OK
+# expect static: 115
+# expect dynamic: 50
+let base = 100 in
+let fun total(x) = x + base in
+let base = 20 in
+if (total(15) <= 50) != true then total(15) else 50
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py ast tests/08_scoping_threshold.ml
+(let base 100 (fun total x (+ x base) (let base 20 (if (!= (<= (call total 15) 50) true) (call total 15) 50))))
+[PASS] expected: (let base 100 (fun total x (+ x base) (let base 20 (if (!= (<= (call total 15) 50) true) (call total 15) 50))))
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py check tests/08_scoping_threshold.ml
+OK
+[PASS] expected: OK
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py run tests/08_scoping_threshold.ml --scope=static
+115
+[PASS] expected: 115
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py run tests/08_scoping_threshold.ml --scope=dynamic
+50
+[PASS] expected: 50
+
+=== tests/09_type_error_neq_mix.ml
+# Type error: != requires two ints or two bools
+# expect ast: (!= 1 true)
+# expect check: TYPE ERROR
+1 != true
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py ast tests/09_type_error_neq_mix.ml
+(!= 1 true)
+[PASS] expected: (!= 1 true)
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py check tests/09_type_error_neq_mix.ml
+TYPE ERROR: operator '!=' expects two ints or two bools, got int and bool
+[PASS] expected: TYPE ERROR
+
+=== tests/10_parse_error_cmp_assoc.ml
+# Parse error: comparisons (<=) are non-associative
+# expect ast: PARSE ERROR at 3:8
+1 <= 2 <= 3
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py ast tests/10_parse_error_cmp_assoc.ml
+PARSE ERROR at 3:8: expected eof
+[PASS] expected: PARSE ERROR at 3:8
+
+=== tests/public/01_arithmetic.ml
+# Precedence of + - * / and a single ^
+# expect ast: (- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
+# expect check: OK
+# expect static: 17
+# expect dynamic: 17
+1 + 2 * 3 ^ 2 - 8 / 4
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py ast tests/public/01_arithmetic.ml
+(- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
+[PASS] expected: (- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py check tests/public/01_arithmetic.ml
+OK
+[PASS] expected: OK
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py run tests/public/01_arithmetic.ml --scope=static
+17
+[PASS] expected: 17
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py run tests/public/01_arithmetic.ml --scope=dynamic
+17
+[PASS] expected: 17
+
+=== tests/public/02_let_if.ml
+# let, if, comparison and boolean operators
+# expect ast: (let x 5 (if (and (< x 10) (not (== x 3))) (* x 2) 0))
+# expect check: OK
+# expect static: 10
+# expect dynamic: 10
+let x = 5 in
+if x < 10 and not (x == 3) then x * 2 else 0
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py ast tests/public/02_let_if.ml
+(let x 5 (if (and (< x 10) (not (== x 3))) (* x 2) 0))
+[PASS] expected: (let x 5 (if (and (< x 10) (not (== x 3))) (* x 2) 0))
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py check tests/public/02_let_if.ml
+OK
+[PASS] expected: OK
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py run tests/public/02_let_if.ml --scope=static
+10
+[PASS] expected: 10
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py run tests/public/02_let_if.ml --scope=dynamic
+10
+[PASS] expected: 10
+
+=== tests/public/03_scoping.ml
+# Static vs dynamic scoping (the example in the assignment brief)
+# expect ast: (let rate 3 (fun scale n (* n rate) (let rate 10 (if (and (< (call scale 2) 10) (not (== rate 0))) (+ (call scale 2) 1) 0))))
+# expect check: OK
+# expect static: 7
+# expect dynamic: 0
+let rate = 3 in
+let fun scale(n) = n * rate in
+let rate = 10 in
+if scale(2) < 10 and not (rate == 0)
+then scale(2) + 1
+else 0
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py ast tests/public/03_scoping.ml
+(let rate 3 (fun scale n (* n rate) (let rate 10 (if (and (< (call scale 2) 10) (not (== rate 0))) (+ (call scale 2) 1) 0))))
+[PASS] expected: (let rate 3 (fun scale n (* n rate) (let rate 10 (if (and (< (call scale 2) 10) (not (== rate 0))) (+ (call scale 2) 1) 0))))
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py check tests/public/03_scoping.ml
+OK
+[PASS] expected: OK
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py run tests/public/03_scoping.ml --scope=static
+7
+[PASS] expected: 7
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py run tests/public/03_scoping.ml --scope=dynamic
+0
+[PASS] expected: 0
+
+=== tests/public/04_type_error.ml
+# Branches of an if have different types
+# expect ast: (if (< 1 2) 3 false)
+# expect check: TYPE ERROR
+if 1 < 2 then 3 else false
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py ast tests/public/04_type_error.ml
+(if (< 1 2) 3 false)
+[PASS] expected: (if (< 1 2) 3 false)
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py check tests/public/04_type_error.ml
+TYPE ERROR: 'if' branches must have the same type, got int and bool
+[PASS] expected: TYPE ERROR
+
+=== tests/public/05_parse_error.ml
+# Missing 'in' after the let binding
+# expect ast: PARSE ERROR at 3:11
+let x = 3 x + 1
+
+$ /opt/homebrew/opt/python@3.13/bin/python3.13 minilang.py ast tests/public/05_parse_error.ml
+PARSE ERROR at 3:11: expected in
+[PASS] expected: PARSE ERROR at 3:11
+
+30/30 passed
