@@ -1,6 +1,6 @@
 (* MiniLang EBNF Grammar — Group 25440199_25440520_MCS2301 (d1=9, d2=0) *)
 (* BMS Kularathne (25440199, d1=9): Core grammar, left-associative '^', comparisons '<=' and '!=' *)
-(* Sanjana Solanga arachchi (25440520, d2=0) will add NegExpr ('-' unary minus) between MulExpr and PowExpr *)
+(* Sanjana Solanga arachchi (25440520, d2=0): Unary minus '-e' (NegExpr) between MulExpr and PowExpr *)
 
 Program  ::= Expr ;
 
@@ -24,7 +24,10 @@ CmpExpr  ::= AddExpr ( '<' | '==' | '<=' | '!=' ) AddExpr
 AddExpr  ::= AddExpr ( '+' | '-' ) MulExpr
            | MulExpr ;
 
-MulExpr  ::= MulExpr ( '*' | '/' ) PowExpr
+MulExpr  ::= MulExpr ( '*' | '/' ) NegExpr
+           | NegExpr ;
+
+NegExpr  ::= '-' NegExpr
            | PowExpr ;
 
 PowExpr  ::= PowExpr '^' Primary
