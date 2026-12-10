@@ -7,7 +7,7 @@ infinite recursion.
 """
 from collections.abc import Callable
 
-from .ast_nodes import BinOp, Bool, Call, FunDef, If, Let, Node, Not, Num, Var
+from .ast_nodes import BinOp, Bool, Call, FunDef, If, Let, Neg, Node, Not, Num, Var
 from .errors import ParseError
 from .lexer import Token, tokenize
 
@@ -116,8 +116,12 @@ class Parser:
         return self._parse_left_binop("OP", ("+", "-"), self.parse_mul)
 
     def parse_mul(self) -> Node:
-        # Note: Partner commit for d2=0 (unary minus) will change self.parse_pow to self.parse_neg.
-        return self._parse_left_binop("OP", ("*", "/"), self.parse_pow)
+        return self._parse_left_binop("OP", ("*", "/"), self.parse_neg)
+
+    def parse_neg(self) -> Node:
+        if self.match("OP", "-"):
+            return Neg(self.parse_neg())
+        return self.parse_pow()
 
     def parse_pow(self) -> Node:
         # Variant d1=9 (odd): '^' is left-associative.
