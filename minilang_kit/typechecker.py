@@ -5,7 +5,7 @@ Follows the attribute grammar:
   - Synthesised attribute: returned expression type (`int` or `bool`)
 Raises TypeCheckError(message) on type errors.
 """
-from .ast_nodes import BinOp, Bool, Call, FunDef, If, Let, Node, Not, Num, Var
+from .ast_nodes import BinOp, Bool, Call, FunDef, If, Let, Neg, Node, Not, Num, Var
 from .errors import TypeCheckError
 
 INT, BOOL, FUN = "int", "bool", "int -> int"
@@ -67,7 +67,11 @@ def type_of(node: Node, env: dict[str, str]) -> str:
                 f"function '{node.name}' expects int argument, got {t_arg}"
             )
         return INT
-    # Partner commit for d2=0 will add the Neg case here.
+    if isinstance(node, Neg):
+        t = type_of(node.expr, env)
+        if t != INT:
+            raise TypeCheckError(f"unary '-' expects int, got {t}")
+        return INT
     raise TypeCheckError(f"unsupported expression '{type(node).__name__}'")
 
 

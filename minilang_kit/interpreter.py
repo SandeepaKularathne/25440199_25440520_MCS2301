@@ -6,7 +6,7 @@ such as division by zero or a negative exponent in '^'.
 """
 from dataclasses import dataclass
 
-from .ast_nodes import BinOp, Bool, Call, FunDef, If, Let, Node, Not, Num, Var
+from .ast_nodes import BinOp, Bool, Call, FunDef, If, Let, Neg, Node, Not, Num, Var
 from .errors import RuntimeErrorML
 
 
@@ -81,7 +81,8 @@ def evaluate(node: Node, env: dict, scope: str):
         arg_val = evaluate(node.arg, env, scope)
         base_env = fn.env if scope == "static" else env
         return evaluate(fn.body, {**base_env, fn.param: arg_val}, scope)
-    # Partner commit for d2=0 will add the Neg case here.
+    if isinstance(node, Neg):
+        return -evaluate(node.expr, env, scope)
     raise RuntimeErrorML(f"unsupported AST node '{type(node).__name__}'")
 
 
