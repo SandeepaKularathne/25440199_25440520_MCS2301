@@ -6,8 +6,8 @@ Implementation of **MiniLang** in Python 3 (standard library only).
 
 | Index No. | Name | Email | Variant Digit | Lead Responsibility |
 |---|---|---|---|---|
-| `25440199` | BMS Kularathne | `malshansandeepa2000@gmail.com` | `d1 = 9` | Core grammar/parser/checker/interpreter, left-associative `^`, `<=` and `!=` |
-| `25440520` | Sanjana Solanga arachchi | `sadssanjana@gmail.com` | `d2 = 0` | Unary minus `-e` (grammar, parser, type checker, interpreter, tests) |
+| `25440199` | B. M. S Kularathne | `malshansandeepa2000@gmail.com` | `d1 = 9` | Core grammar/parser/checker/interpreter, left-associative `^`, `<=` and `!=` |
+| `25440520` | S. A. D. S. Sanjana | `sanjanasolangaarachchi@gmail.com` | `d2 = 0` | Unary minus `-e` (grammar, parser, type checker, interpreter, tests) |
 
 ## Variant Summary (`d1 = 9`, `d2 = 0`)
 
