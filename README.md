@@ -26,10 +26,10 @@ Implementation of **MiniLang** in Python 3 (standard library only).
 ## CLI Usage
 
 ```sh
-python3 minilang.py ast FILE
-python3 minilang.py check FILE
-python3 minilang.py run FILE --scope=static
-python3 minilang.py run FILE --scope=dynamic
+python minilang.py ast FILE
+python minilang.py check FILE
+python minilang.py run FILE --scope=static
+python minilang.py run FILE --scope=dynamic
 ```
 
 ## Running Tests
@@ -37,73 +37,73 @@ python3 minilang.py run FILE --scope=dynamic
 Run the full test suite and regenerate `results.txt`:
 
 ```sh
-python3 run_tests.py
+python run_tests.py
 ```
 
 Run individual public tests:
 
 ```sh
-python3 minilang.py ast tests/public/01_arithmetic.ml
-python3 minilang.py check tests/public/01_arithmetic.ml
-python3 minilang.py run tests/public/01_arithmetic.ml --scope=static
-python3 minilang.py run tests/public/01_arithmetic.ml --scope=dynamic
+python minilang.py ast tests/public/01_arithmetic.ml
+python minilang.py check tests/public/01_arithmetic.ml
+python minilang.py run tests/public/01_arithmetic.ml --scope=static
+python minilang.py run tests/public/01_arithmetic.ml --scope=dynamic
 
-python3 minilang.py ast tests/public/02_let_if.ml
-python3 minilang.py check tests/public/02_let_if.ml
-python3 minilang.py run tests/public/02_let_if.ml --scope=static
-python3 minilang.py run tests/public/02_let_if.ml --scope=dynamic
+python minilang.py ast tests/public/02_let_if.ml
+python minilang.py check tests/public/02_let_if.ml
+python minilang.py run tests/public/02_let_if.ml --scope=static
+python minilang.py run tests/public/02_let_if.ml --scope=dynamic
 
-python3 minilang.py ast tests/public/03_scoping.ml
-python3 minilang.py check tests/public/03_scoping.ml
-python3 minilang.py run tests/public/03_scoping.ml --scope=static
-python3 minilang.py run tests/public/03_scoping.ml --scope=dynamic
+python minilang.py ast tests/public/03_scoping.ml
+python minilang.py check tests/public/03_scoping.ml
+python minilang.py run tests/public/03_scoping.ml --scope=static
+python minilang.py run tests/public/03_scoping.ml --scope=dynamic
 
-python3 minilang.py ast tests/public/04_type_error.ml
-python3 minilang.py check tests/public/04_type_error.ml
+python minilang.py ast tests/public/04_type_error.ml
+python minilang.py check tests/public/04_type_error.ml
 
-python3 minilang.py ast tests/public/05_parse_error.ml
+python minilang.py ast tests/public/05_parse_error.ml
 ```
 
 Run individual group tests (`tests/06_*.ml` through `tests/15_*.ml`):
 
 ```sh
-python3 minilang.py ast tests/06_pow_left_assoc.ml
-python3 minilang.py check tests/06_pow_left_assoc.ml
-python3 minilang.py run tests/06_pow_left_assoc.ml --scope=static
-python3 minilang.py run tests/06_pow_left_assoc.ml --scope=dynamic
+python minilang.py ast tests/06_pow_left_assoc.ml
+python minilang.py check tests/06_pow_left_assoc.ml
+python minilang.py run tests/06_pow_left_assoc.ml --scope=static
+python minilang.py run tests/06_pow_left_assoc.ml --scope=dynamic
 
-python3 minilang.py ast tests/07_cmp_le_neq.ml
-python3 minilang.py check tests/07_cmp_le_neq.ml
-python3 minilang.py run tests/07_cmp_le_neq.ml --scope=static
-python3 minilang.py run tests/07_cmp_le_neq.ml --scope=dynamic
+python minilang.py ast tests/07_cmp_le_neq.ml
+python minilang.py check tests/07_cmp_le_neq.ml
+python minilang.py run tests/07_cmp_le_neq.ml --scope=static
+python minilang.py run tests/07_cmp_le_neq.ml --scope=dynamic
 
-python3 minilang.py ast tests/08_scoping_threshold.ml
-python3 minilang.py check tests/08_scoping_threshold.ml
-python3 minilang.py run tests/08_scoping_threshold.ml --scope=static
-python3 minilang.py run tests/08_scoping_threshold.ml --scope=dynamic
+python minilang.py ast tests/08_scoping_threshold.ml
+python minilang.py check tests/08_scoping_threshold.ml
+python minilang.py run tests/08_scoping_threshold.ml --scope=static
+python minilang.py run tests/08_scoping_threshold.ml --scope=dynamic
 
-python3 minilang.py ast tests/09_type_error_neq_mix.ml
-python3 minilang.py check tests/09_type_error_neq_mix.ml
+python minilang.py ast tests/09_type_error_neq_mix.ml
+python minilang.py check tests/09_type_error_neq_mix.ml
 
-python3 minilang.py ast tests/10_parse_error_cmp_assoc.ml
+python minilang.py ast tests/10_parse_error_cmp_assoc.ml
 
-python3 minilang.py ast tests/11_unary_minus.ml
-python3 minilang.py check tests/11_unary_minus.ml
-python3 minilang.py run tests/11_unary_minus.ml --scope=static
-python3 minilang.py run tests/11_unary_minus.ml --scope=dynamic
+python minilang.py ast tests/11_unary_minus.ml
+python minilang.py check tests/11_unary_minus.ml
+python minilang.py run tests/11_unary_minus.ml --scope=static
+python minilang.py run tests/11_unary_minus.ml --scope=dynamic
 
-python3 minilang.py ast tests/12_scoping_multiplier.ml
-python3 minilang.py check tests/12_scoping_multiplier.ml
-python3 minilang.py run tests/12_scoping_multiplier.ml --scope=static
-python3 minilang.py run tests/12_scoping_multiplier.ml --scope=dynamic
+python minilang.py ast tests/12_scoping_multiplier.ml
+python minilang.py check tests/12_scoping_multiplier.ml
+python minilang.py run tests/12_scoping_multiplier.ml --scope=static
+python minilang.py run tests/12_scoping_multiplier.ml --scope=dynamic
 
-python3 minilang.py ast tests/13_runtime_div_zero.ml
-python3 minilang.py check tests/13_runtime_div_zero.ml
-python3 minilang.py run tests/13_runtime_div_zero.ml --scope=static
-python3 minilang.py run tests/13_runtime_div_zero.ml --scope=dynamic
+python minilang.py ast tests/13_runtime_div_zero.ml
+python minilang.py check tests/13_runtime_div_zero.ml
+python minilang.py run tests/13_runtime_div_zero.ml --scope=static
+python minilang.py run tests/13_runtime_div_zero.ml --scope=dynamic
 
-python3 minilang.py ast tests/14_type_error_neg_bool.ml
-python3 minilang.py check tests/14_type_error_neg_bool.ml
+python minilang.py ast tests/14_type_error_neg_bool.ml
+python minilang.py check tests/14_type_error_neg_bool.ml
 
-python3 minilang.py ast tests/15_parse_error_fun_paren.ml
+python minilang.py ast tests/15_parse_error_fun_paren.ml
 ```
