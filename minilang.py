@@ -3,7 +3,7 @@
     python minilang.py run FILE --scope=static
     python minilang.py run FILE --scope=dynamic
     python minilang.py ast FILE
-    python minilang.py check FILE
+    python minilang.py check FILE [--scope=static|dynamic]   (default: static)
 """
 import sys
 
@@ -13,7 +13,7 @@ from minilang_kit.parser import parse
 from minilang_kit.typechecker import check
 
 USAGE = ("usage: python minilang.py (run FILE --scope=static|dynamic"
-         " | ast FILE | check FILE)")
+         " | ast FILE | check FILE [--scope=static|dynamic])")
 
 
 def main(argv: list[str]) -> int:
@@ -35,10 +35,10 @@ def main(argv: list[str]) -> int:
         if command == "ast":
             print(tree.sexp())
         elif command == "check":
-            check(tree)
+            check(tree, scope)
             print("OK")
         else:
-            check(tree)
+            check(tree, scope)
             print(format_value(evaluate(tree, {}, scope)))
     except MiniLangError as e:
         print(e)
