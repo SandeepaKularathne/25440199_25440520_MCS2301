@@ -64,7 +64,7 @@ python minilang.py check tests/public/04_type_error.ml
 python minilang.py ast tests/public/05_parse_error.ml
 ```
 
-Run individual group tests (`tests/06_*.ml` through `tests/15_*.ml`):
+Run individual group tests (`tests/06_*.ml` through `tests/16_*.ml`):
 
 ```sh
 python minilang.py ast tests/06_pow_left_assoc.ml
@@ -106,4 +106,9 @@ python minilang.py ast tests/14_type_error_neg_bool.ml
 python minilang.py check tests/14_type_error_neg_bool.ml
 
 python minilang.py ast tests/15_parse_error_fun_paren.ml
+
+python minilang.py ast tests/16_type_error_dynamic_scope.ml
+python minilang.py check tests/16_type_error_dynamic_scope.ml
+python minilang.py run tests/16_type_error_dynamic_scope.ml --scope=static
+python minilang.py run tests/16_type_error_dynamic_scope.ml --scope=dynamic
 ```

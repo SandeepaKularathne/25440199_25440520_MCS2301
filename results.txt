@@ -194,6 +194,33 @@ $ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe minilang.py 
 PARSE ERROR at 3:13: expected )
 [PASS] expected: PARSE ERROR at 3:13
 
+=== tests\16_type_error_dynamic_scope.ml
+# Regression test: dynamic scoping must not let a bool reach integer +
+# expect ast: (let b 1 (fun f x (+ x b) (let b true (call f 1))))
+# expect check: OK
+# expect static: 2
+# expect dynamic: TYPE ERROR
+let b = 1 in
+let fun f(x) = x + b in
+let b = true in
+f(1)
+
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe minilang.py ast tests\16_type_error_dynamic_scope.ml
+(let b 1 (fun f x (+ x b) (let b true (call f 1))))
+[PASS] expected: (let b 1 (fun f x (+ x b) (let b true (call f 1))))
+
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe minilang.py check tests\16_type_error_dynamic_scope.ml
+OK
+[PASS] expected: OK
+
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe minilang.py run tests\16_type_error_dynamic_scope.ml --scope=static
+2
+[PASS] expected: 2
+
+$ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe minilang.py run tests\16_type_error_dynamic_scope.ml --scope=dynamic
+TYPE ERROR: operator '+' expects int and int, got int and bool
+[PASS] expected: TYPE ERROR
+
 === tests\public\01_arithmetic.ml
 # Precedence of + - * / and a single ^
 # expect ast: (- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
@@ -295,4 +322,4 @@ $ C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe minilang.py 
 PARSE ERROR at 3:11: expected in
 [PASS] expected: PARSE ERROR at 3:11
 
-45/45 passed
+49/49 passed
