@@ -1,4 +1,4 @@
-# MiniLang — MCS2301 Group Assignment (`25440199_25440520_MCS2301`)
+# MiniLang - MCS2301 Group Assignment (`25440199_25440520_MCS2301`)
 
 Implementation of **MiniLang** in Python 3 (standard library only).
 
