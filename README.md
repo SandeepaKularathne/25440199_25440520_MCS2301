@@ -17,7 +17,7 @@ Implementation of **MiniLang** in Python 3 (standard library only).
 
 ## Video Demonstration
 
-- YouTube (Unlisted): _TBD (to be added before `final` tag)_
+- YouTube (Unlisted): https://youtu.be/6XerjGYW5Gc?si=BHMWH_DPG6PCggOF
 
 ## Requirements
 
